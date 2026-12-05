@@ -1,4 +1,4 @@
-; Generate plots of total output of publications, plus service, talks and other outreach, as per my reformatted CV, using the new NRC Canada guidelines.  Note that those rules allow peer-reviewed conference proceedings to appear in the refereed column, and all other contributions fall under "conference," unless they are technical reports, white papers, or posters.  Thesis and dissertation are put in the refereed-publication bin here, although not so in the NRC CV: considered a separate catagory.  This outputs an image of the plots which fits into my online webpage CV. In case this may be useful for others, I have used labels for career steps that will be familiar to most: year of obtaining MSc and PhD, first tenure-track hire, etc.
+; Generate plots of total output of publications, plus service, talks and other outreach, as per my reformatted CV, using the new NRC Canada guidelines.  Note that those rules allow peer-reviewed conference proceedings to appear in the refereed column, and all other contributions fall under "conference," unless they are technical reports, white papers, or posters.  Thesis and dissertation are put in the refereed-publication bin here, although not so in the NRC CV: those are considered a separate catagory, strangely.  This outputs an image of the plots which fits into my online webpage CV. In case this may be useful for others, I have used labels for career steps that will be familiar to most: year of obtaining MSc and PhD, first tenure-track hire, etc.
 ; Eric Steinbring, 8 February 2025
 
 ; To use: generate a file called "plot_publications_*.txt set to the current calendar year, adding each that was published up until the end of the calendar year, including talks and other outreach activities; see the existing files for the formatting. Those are (in order): year, refereed, conference, and other publications; plus invited, contributed talks, and other outreach.  The same tally is done in "plot_service_*.txt" for each offer of community service (any current committee counts as one in a calendar year, as does each paper reviewed, or thesis refereed, etc.); this will be added to talks and public outreach in the output plot. Note that the code is going to assume that the values are totals up to the end of the last calendar year, and make a prediction to the end of the current year, plus 5 years from now, or at retirement.
@@ -6,7 +6,7 @@
 pro plot_reformat
 
 ; inputs
-current =      2025 ; 2025 ; 2024 ; year matches the last year of statistics and label in the file "plot_reformat_*.txt"
+current =      2026 ; 2026 ; 2025 ; 2024 ; year matches the last year of statistics and label in the file "plot_reformat_*.txt"
 born =         1971 ; year of birth
 thesis =       1995 ; year of Master's Degree Thesis
 dissertation = 2001 ; year of Doctoral Dissertation
@@ -14,9 +14,9 @@ postdoc =      1999 ; 2000 ; year of first post-doctoral hire: at NRC Canada thi
 researcher =   2003 ; year of first full-time tenure-track research-job hire: at NRC Canada this is a "Research Officer", typically as a "Research Assistant" or "Research Associate"
 tenure =       2013 ; year of gaining tenure, or equivalent: at NRC Canada, this is referred to as "Continuing Staff", typically at level of "Senior Research Officer"
 pandemic =     2019 ; 2019 ; 2020 ; year of start to COVID-19 Pandemic; setting it to either 2019 or 2020 can better match the delayed "dip" in output that followed, as dates plotted are end-of-year
-complete =     2028 ; 2023 ; year of obtaining complete, highest-level title: at NRC Canada, this is "Principal Research Officer"; elsewhere "Distinguished Professor" or "Full Professor"
+complete =     2028 ; 2023 ; year of obtaining complete, highest-level title: at NRC Canada, this is "Principal Research Officer"; elsewhere perhaps "Full Professor" or "Distinguished Faculty", etc.
 retirement =   2036 ; 2026 ; 2029 ; 2036 (55, 60, or 65) ; year of retirement
-baseline =     2001 ; 2001 ; 2000 ; 1999 ; 1998 ; 1995 ; year from which to calculate start of averaging
+baseline =     1993 ; 2001 ; 2000 ; 1999 ; 1998 ; 1995 ; 1994 ; 1993 ; year from which to calculate start of averaging, either completion of undergraduate degree, first publication, etc.
 
 ; setup
 window, 1, xsize = 850, ysize = 1100, title='Cumulative publications, service, talks and other public outreach for Eric Steinbring'
