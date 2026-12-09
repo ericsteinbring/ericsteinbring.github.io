@@ -16,7 +16,7 @@ tenure =       2013 ; year of gaining tenure, or equivalent: at NRC Canada, this
 pandemic =     2019 ; 2019 ; 2020 ; year of start to COVID-19 Pandemic; setting it to either 2019 or 2020 can better match the delayed "dip" in output that followed, as dates plotted are end-of-year
 complete =     2028 ; 2023 ; year of obtaining complete, highest-level title: at NRC Canada, this is "Principal Research Officer"; elsewhere perhaps "Full Professor" or "Distinguished Faculty", etc.
 retirement =   2036 ; 2026 ; 2029 ; 2036 (55, 60, or 65) ; year of retirement
-baseline =     1993 ; 2001 ; 2000 ; 1999 ; 1998 ; 1995 ; 1994 ; 1993 ; year from which to calculate start of averaging, either completion of undergraduate degree, first publication, etc.
+baseline =     1993 ; 2001 ; 2000 ; 1995 ; 1994 ; 1993 ; year from which to calculate start of averaging, either completion of undergraduate degree, first publication, etc.
 
 ; setup
 window, 1, xsize = 850, ysize = 1100, title='Cumulative publications, service, talks and other public outreach for Eric Steinbring'
@@ -305,6 +305,7 @@ oplot, future, refereed_prediction, linestyle=3, color=color_refereed
 oplot, future, refereed_prediction+conference_prediction, linestyle=3, color=color_conference
 ; labels
 loadct, 0, /silent ; greyscale
+xyouts, baseline+first_year + 1., 5, 'Baseline (Graduating year)', alignment=0., orientation=90., charsize=charsize_text, color=0
 xyouts, thesis+first_year - 0.25, limit - 5, 'Thesis', alignment=1., orientation=90., charsize=charsize_text, color=0
 xyouts, dissertation+first_year - 0.25, limit - 5, 'Dissertation', alignment=1., orientation=90., charsize=charsize_text, color=0
 ;xyouts, postdoc+first_year - 0.25, limit - 5, 'Postdoc', alignment=1., orientation=90., charsize=charsize_text, color=0
@@ -379,6 +380,7 @@ oplot, future, service_prediction+invited_prediction+contributed_prediction, lin
 oplot, future, service_prediction, linestyle=3, color=color_service
 ; labels
 loadct, 0, /silent ; greyscale
+xyouts, baseline+first_year + 1., 5, 'Baseline (Graduating year)', alignment=0., orientation=90., charsize=charsize_text, color=0
 xyouts, thesis+first_year - 0.25, limit - 5, 'Thesis', alignment=1., orientation=90., charsize=charsize_text, color=0
 xyouts, dissertation+first_year - 0.25, limit - 5, 'Dissertation', alignment=1., orientation=90., charsize=charsize_text, color=0
 ;xyouts, postdoc+first_year - 0.25, limit - 5, 'Postdoc', alignment=1., orientation=90., charsize=charsize_text, color=0
