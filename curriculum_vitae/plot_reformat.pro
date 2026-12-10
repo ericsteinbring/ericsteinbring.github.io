@@ -58,15 +58,17 @@ publications = refereed + conference + other_publications
 outreach = service + invited + contributed + other_outreach
 output = publications + outreach
 ;print, 'Year of first publication: ', strtrim(string(floor(first_year)), 2)
-print, 'Assuming retirement at age ', strtrim(string(retiring), 2)
+;print, 'Assuming retirement at age ', strtrim(string(retiring), 2)
 
 ; calculate output
 ;print, 'Current as of ', strtrim(string(floor(last_year-1)), 2)
 print, 'Current as of year-end ', strtrim(string(floor(last_year)), 2)
 
 ; report
-print, 'Peer-review, conf., and all other publ.; plus service, invited, contrib. talks, and tot. output:'
-print, floor(total(refereed)), floor(total(conference)), floor(total(publications)), floor(total(service)), floor(total(invited)), floor(total(contributed)), floor(total(output));floor(total(outreach))
+;print, 'Peer-review, conf., and total publ.; service, plus invited, contrib. talks, and other outreach:'
+;print, floor(total(refereed)), floor(total(conference)), floor(total(publications)), floor(total(service)), floor(total(invited)), floor(total(contributed)), floor(total(outreach))
+print, 'Peer-review, conf., and total publ.; service, talks/other outreach, all output:'
+print, floor(total(refereed)), floor(total(conference)), floor(total(publications)), floor(total(service)), floor(total(outreach)), floor(total(output))
 ;print, 'Total output:', floor(total(output))
 
 ; calculate cumulative results
@@ -176,7 +178,8 @@ slope_invited = slope_invited(1)
 slope_contributed = slope_contributed(1)
 slope_outreach = slope_outreach(1)
 slope_output = slope_output(1)
-print, slope_refereed, slope_conference, slope_publications, slope_service, slope_invited, slope_contributed, slope_output;slope_outreach
+;print, slope_refereed, slope_conference, slope_publications, slope_service, slope_invited, slope_contributed, slope_outreach
+print, slope_refereed, slope_conference, slope_publications, slope_service, slope_outreach, slope_output
 ;print, 'Average output per year:'
 ;print, slope_output
 
@@ -249,16 +252,18 @@ outreach_career = outreach(years - 1) + slope_outreach*career
 output_career = output(years - 1) + slope_output*career
 
 ; predict output
-print, 'Predictions'
+;print, 'Predictions'
 ;print, 'At the end of ', strtrim(string(floor(last_year+1)), 2)
-;print, floor(refereed_prediction(1)), floor(conference_prediction(1)), floor(publications_prediction(1)), floor(service_prediction(1)), floor(invited_prediction(1)), floor(contributed_prediction(1)), floor(output_prediction(1));floor(outreach_prediction(1))
+;print, floor(refereed_prediction(1)), floor(conference_prediction(1)), floor(publications_prediction(1)), floor(service_prediction(1)), floor(invited_prediction(1)), floor(contributed_prediction(1)), floor(outreach_prediction(1))
 ;print, 'Total output: ', floor(output_prediction(1))
-print, 'At the end of ', strtrim(string(floor(last_year+5)), 2)
-print, floor(refereed_prediction(5)), floor(conference_prediction(5)), floor(publications_prediction(5)), floor(service_prediction(5)), floor(invited_prediction(5)), floor(contributed_prediction(5)), floor(output_prediction(5));floor(outreach_prediction(5))
+;print, 'At the end of ', strtrim(string(floor(last_year+5)), 2)
+;print, floor(refereed_prediction(5)), floor(conference_prediction(5)), floor(publications_prediction(5)), floor(service_prediction(5)), floor(invited_prediction(5)), floor(contributed_prediction(5)), floor(outreach_prediction(5))
 ;print, 'Total output: ', strtrim(string(floor(output_prediction(5)), 2)
-print, 'Expected career output at retirement'
-print, floor(refereed_career), floor(conference_career), floor(publications_career), floor(service_career), floor(invited_career), floor(contributed_career), floor(output_career);floor(outreach_career)
+;print, 'Expected career output at retirement'
+;print, floor(refereed_career), floor(conference_career), floor(publications_career), floor(service_career), floor(invited_career), floor(contributed_career), floor(outreach_career)
 ;print, 'Total output: ', strtrim(string(floor(output_career)), 2)
+print, 'Expected career output, assuming retirement at age ', strtrim(string(retiring), 2)
+print, floor(refereed_career), floor(conference_career), floor(publications_career), floor(service_career), floor(outreach_career), floor(output_career)
 
 ; plot publications
 limit = limit_publications ; max([limit_publications, limit_outreach]) ; limit_publications
@@ -418,6 +423,15 @@ screen_output=tvrd(true=1)
 write_jpeg, 'plot_reformat.jpg', screen_output, quality=100, true=1
 
 ; add some whitespace to the terminal output, to clean up the output screencapture
+print, ''
+print, ''
+print, ''
+print, ''
+print, ''
+print, ''
+print, ''
+print, ''
+print, ''
 print, ''
 print, ''
 print, ''
