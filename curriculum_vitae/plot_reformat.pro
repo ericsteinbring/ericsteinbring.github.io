@@ -179,7 +179,8 @@ slope_contributed = slope_contributed(1)
 slope_outreach = slope_outreach(1)
 slope_output = slope_output(1)
 ;print, slope_refereed, slope_conference, slope_publications, slope_service, slope_invited, slope_contributed, slope_outreach
-print, slope_refereed, slope_conference, slope_publications, slope_service, slope_outreach, slope_output
+;print, slope_refereed, slope_conference, slope_publications, slope_service, slope_outreach, slope_output
+print, '        ', roundn(slope_refereed, 2, /string), '        ', roundn(slope_conference, 2, /string), '        ', roundn(slope_publications, 2, /string), '        ', roundn(slope_service, 2, /string), '        ', roundn(slope_outreach, 2, /string), '       ', roundn(slope_output, 2, /string)
 ;print, 'Average output per year:'
 ;print, slope_output
 
@@ -441,6 +442,29 @@ print, ''
 
 ; save a screen capture of the terminal
 ; Command found via a search using Google AI: "Provide the Linux command-line to use IDL in Fedora 42 to generate a screen capture of the input terminal, of just the window without borders or scrollbar on the right. Save that to JPEG file."
-spawn, 'gnome-screenshot -w -f tmp.jpg && magick tmp.jpg -alpha off -shave 26x26 -gravity north -chop 0x66 -gravity south -chop 0x46 -gravity east -chop 26x0 +repage terminal_capture.jpg && rm tmp.jpg'
+spawn, 'gnome-screenshot -w -f tmp.jpg && magick tmp.jpg -alpha off -shave 26x26 -gravity north -chop 0x66 -gravity south -chop 0x310 -gravity east -chop 26x0 +repage terminal_capture.jpg && rm tmp.jpg'
 
+end
+
+; adding function roundn
+function roundn, v1, n, STRING=str_out, FORMAT=fmt
+  compile_opt idl2
+
+  scale = 10.0d^n
+  res = round(v1 * scale) / scale
+
+  ; Preserve the input numeric type where possible
+  if (size(v1, /TYPE) eq 4) then res = float(res)
+  if (size(v1, /TYPE) eq 5) then res = double(res)
+
+  if keyword_set(str_out) then begin
+    if (n_elements(fmt) gt 0) then begin
+      return, string(res, FORMAT=fmt)
+    endif else begin
+      default_fmt = '(F0.' + strtrim(string(n > 0), 2) + ')'
+      return, string(res, FORMAT=default_fmt)
+    endelse
+  endif
+
+  return, res
 end
