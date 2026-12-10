@@ -1,7 +1,7 @@
 ; Generate plots of total output of publications, plus service, talks and other outreach, as per my reformatted CV, using the new NRC Canada guidelines.  Note that those rules allow peer-reviewed conference proceedings to appear in the refereed column, and all other contributions fall under "conference," unless they are technical reports, white papers, or posters.  Thesis and dissertation are put in the refereed-publication bin here, although not so in the NRC CV: those are considered a separate catagory, strangely.  This outputs an image of the plots which fits into my online webpage CV. In case this may be useful for others, I have used labels for career steps that will be familiar to most: year of obtaining MSc and PhD, first tenure-track hire, etc.
 ; Eric Steinbring, 8 February 2025
 
-; To use: generate a file called "plot_publications_*.txt set to the current calendar year, adding each that was published up until the end of the calendar year, including talks and other outreach activities; see the existing files for the formatting. Those are (in order): year, refereed, conference, and other publications; plus invited, contributed talks, and other outreach.  The same tally is done in "plot_service_*.txt" for each offer of community service (any current committee counts as one in a calendar year, as does each paper reviewed, or thesis refereed, etc.); this will be added to talks and public outreach in the output plot. Note that the code is going to assume that the values are totals up to the end of the last calendar year, and make a prediction to the end of the current year, plus 5 years from now, or at retirement.
+; To use: generate a file called "plot_publications_*.txt set to the current calendar year, adding each that was published up until the end of the calendar year, including talks and other outreach activities; see the existing files for the formatting. Those are (in order): year, refereed, conference, and other publications; plus invited, contributed talks, and other outreach.  The same tally is done in "plot_service_*.txt" for each offer of community service (any current committee counts as one in a calendar year, as does each paper reviewed, or thesis refereed, etc.); this will be added to talks and public outreach in the output plot. A thesis and dissertation are each considered a refereed publication, and their defences are also tallied as a talk, simply added to the "invited" bin, in the year that it occured. Note that the code is going to assume that the values are totals up to the end of the last calendar year, and make a prediction to the end of the current year, plus 5 years from now, or at retirement.
 
 pro plot_reformat
 
@@ -57,7 +57,7 @@ baseline = baseline - first_year
 publications = refereed + conference + other_publications
 outreach = service + invited + contributed + other_outreach
 output = publications + outreach
-print, 'Year of first publication: ', strtrim(string(floor(first_year)), 2)
+;print, 'Year of first publication: ', strtrim(string(floor(first_year)), 2)
 print, 'Assuming retirement at age ', strtrim(string(retiring), 2)
 
 ; calculate output
@@ -65,8 +65,8 @@ print, 'Assuming retirement at age ', strtrim(string(retiring), 2)
 print, 'Current as of year-end ', strtrim(string(floor(last_year)), 2)
 
 ; report
-print, 'Refereed, conference, total publications; service, invited, contrib. talks, and outreach:'
-print, floor(total(refereed)), floor(total(conference)), floor(total(publications)), floor(total(service)), floor(total(invited)), floor(total(contributed)), floor(total(outreach))
+print, 'Peer-review, conf., and all other publ.; plus service, invited, contrib. talks, and tot. output:'
+print, floor(total(refereed)), floor(total(conference)), floor(total(publications)), floor(total(service)), floor(total(invited)), floor(total(contributed)), floor(total(output));floor(total(outreach))
 ;print, 'Total output:', floor(total(output))
 
 ; calculate cumulative results
@@ -93,9 +93,8 @@ slope_invited = invited(years - 1) - invited(years - 2)
 slope_contributed = contributed(years - 1) - contributed(years - 2)
 slope_outreach = outreach(years - 1) - outreach(years - 2)
 slope_output = output(years - 1) - output(years - 2)
-print, 'Rates'
-;print, 'Refereed, conference, total publications; service, invited, contrib. talks, and outreach:'
-print, floor(slope_refereed), floor(slope_conference), floor(slope_publications), floor(slope_service), floor(slope_invited), floor(slope_contributed), floor(slope_outreach)
+;print, 'Rates'
+;print, floor(slope_refereed), floor(slope_conference), floor(slope_publications), floor(slope_service), floor(slope_invited), floor(slope_contributed), floor(slope_output);floor(slope_outreach)
 ;print, 'Currrent output per year:', floor(slope_output)
 
 ; and extend this for five years
@@ -177,8 +176,7 @@ slope_invited = slope_invited(1)
 slope_contributed = slope_contributed(1)
 slope_outreach = slope_outreach(1)
 slope_output = slope_output(1)
-;print, 'Refereed, conference, total publications; service, invited, contrib. talks, and outreach:'
-print, slope_refereed, slope_conference, slope_publications, slope_service, slope_invited, slope_contributed, slope_outreach
+print, slope_refereed, slope_conference, slope_publications, slope_service, slope_invited, slope_contributed, slope_output;slope_outreach
 ;print, 'Average output per year:'
 ;print, slope_output
 
@@ -252,15 +250,14 @@ output_career = output(years - 1) + slope_output*career
 
 ; predict output
 print, 'Predictions'
-print, 'At the end of ', strtrim(string(floor(last_year+1)), 2)
-;print, 'Refereed, conference, total publications; service, invited, contrib. talks, and outreach:'
-print, floor(refereed_prediction(1)), floor(conference_prediction(1)), floor(publications_prediction(1)), floor(service_prediction(1)), floor(invited_prediction(1)), floor(contributed_prediction(1)), floor(outreach_prediction(1))
+;print, 'At the end of ', strtrim(string(floor(last_year+1)), 2)
+;print, floor(refereed_prediction(1)), floor(conference_prediction(1)), floor(publications_prediction(1)), floor(service_prediction(1)), floor(invited_prediction(1)), floor(contributed_prediction(1)), floor(output_prediction(1));floor(outreach_prediction(1))
 ;print, 'Total output: ', floor(output_prediction(1))
 print, 'At the end of ', strtrim(string(floor(last_year+5)), 2)
-print, floor(refereed_prediction(5)), floor(conference_prediction(5)), floor(publications_prediction(5)), floor(service_prediction(5)), floor(invited_prediction(5)), floor(contributed_prediction(5)), floor(outreach_prediction(5))
+print, floor(refereed_prediction(5)), floor(conference_prediction(5)), floor(publications_prediction(5)), floor(service_prediction(5)), floor(invited_prediction(5)), floor(contributed_prediction(5)), floor(output_prediction(5));floor(outreach_prediction(5))
 ;print, 'Total output: ', strtrim(string(floor(output_prediction(5)), 2)
-print, 'Career at retirement'
-print, floor(refereed_career), floor(conference_career), floor(publications_career), floor(service_career), floor(invited_career), floor(contributed_career), floor(outreach_career)
+print, 'Expected career output at retirement'
+print, floor(refereed_career), floor(conference_career), floor(publications_career), floor(service_career), floor(invited_career), floor(contributed_career), floor(output_career);floor(outreach_career)
 ;print, 'Total output: ', strtrim(string(floor(output_career)), 2)
 
 ; plot publications
@@ -303,6 +300,8 @@ oplot, year(baseline:*), refereed_fit+conference_fit, color=color_conference
 oplot, future, publications_prediction, linestyle=3, color=0
 oplot, future, refereed_prediction, linestyle=3, color=color_refereed
 oplot, future, refereed_prediction+conference_prediction, linestyle=3, color=color_conference
+; replot
+oplot, year, publications, thick=2, color=0
 ; labels
 loadct, 0, /silent ; greyscale
 xyouts, baseline+first_year + 1., 5, 'Baseline (Graduating year)', alignment=0., orientation=90., charsize=charsize_text, color=0
@@ -315,12 +314,12 @@ xyouts, researcher+first_year - 0.25, limit - 5, 'Postdoc', alignment=1., orient
 xyouts, researcher+first_year + 1., limit - 5, 'Hired as RO', alignment=1., orientation=90., charsize=charsize_text, color=0
 ;xyouts, tenure+first_year + 1., limit - 5, 'Tenure', alignment=1., orientation=90., charsize=charsize_text, color=0
 xyouts, tenure+first_year + 1., limit - 5, 'Continuing SRO Staff', alignment=1., orientation=90., charsize=charsize_text, color=0
-xyouts, pandemic+first_year + 1., limit - 5, 'Pandemic', alignment=1., orientation=90., charsize=charsize_text, color=0
+xyouts, pandemic+first_year + 1., limit - 5, 'COVID-19 Pandemic', alignment=1., orientation=90., charsize=charsize_text, color=0
 ;xyouts, complete+first_year + 1., limit - 5, 'Attained PRO', alignment=1., orientation=90., charsize=charsize_text, color=0
 ;xyouts, retirement+first_year + 1., limit - 5, 'Retirement', alignment=1., orientation=90., charsize=charsize_text, color=0
 xyouts, last_year - 1.75, limit - 15, 'Slope =', alignment=0., orientation=0., charsize=charsize_text, color=0
 xyouts, last_year - 1.75, limit - 25, strmid(strtrim(string(slope_publications), 1),0, 4)+'/year', alignment=0., orientation=0., charsize=charsize_text, color=0
-xyouts, last_year - 1.75, max(publications_fit) + 25, 'Quadratic fit', alignment=0., orientation = 0., charsize=charsize_text, charthick=2, color=150
+xyouts, last_year - 1.75, max(quadratic_publications_fit) + 10, 'Quadratic fit', alignment=0., orientation = 0., charsize=charsize_text, charthick=2, color=150
 xyouts, last_year - 1.75, publications(last_year-first_year) - 30, 'Total, incl.', alignment=0., orientation=0., charsize=charsize_text, color=0
 xyouts, last_year - 1.75, publications(last_year-first_year) - 40, 'technical', alignment=0., orientation=0., charsize=charsize_text, color=0
 xyouts, last_year - 1.75, publications(last_year-first_year) - 50, 'reports and', alignment=0., orientation=0., charsize=charsize_text, color=0
@@ -378,6 +377,8 @@ oplot, future, outreach_prediction, linestyle=3, color=0
 ;oplot, future, service_prediction+invited_prediction, linestyle=3, color=color_invited
 oplot, future, service_prediction+invited_prediction+contributed_prediction, linestyle=3, color=color_contributed
 oplot, future, service_prediction, linestyle=3, color=color_service
+; replot
+oplot, year, outreach, thick=2, color=0
 ; labels
 loadct, 0, /silent ; greyscale
 xyouts, baseline+first_year + 1., 5, 'Baseline (Graduating year)', alignment=0., orientation=90., charsize=charsize_text, color=0
@@ -390,12 +391,12 @@ xyouts, researcher+first_year - 0.25, limit - 5, 'Postdoc', alignment=1., orient
 xyouts, researcher+first_year + 1., limit - 5, 'Hired as RO', alignment=1., orientation=90., charsize=charsize_text, color=0
 ;xyouts, tenure+first_year + 1., limit - 5, 'Tenure', alignment=1., orientation=90., charsize=charsize_text, color=0
 xyouts, tenure+first_year + 1., limit - 5, 'Continuing SRO Staff', alignment=1., orientation=90., charsize=charsize_text, color=0
-xyouts, pandemic+first_year + 1., limit - 5, 'Pandemic', alignment=1., orientation=90., charsize=charsize_text, color=0
+xyouts, pandemic+first_year + 1., limit - 5, 'COVID-19 Pandemic', alignment=1., orientation=90., charsize=charsize_text, color=0
 ;xyouts, complete+first_year + 1., limit - 5, 'Attained PRO', alignment=1., orientation=90., charsize=charsize_text, color=0
 ;xyouts, retirement+first_year + 1., limit - 5, 'Retirement', alignment=1., orientation=90., charsize=charsize_text, color=0
 xyouts, last_year - 1.75, limit - 15, 'Slope =', alignment=0., orientation=0., charsize=charsize_text, color=0
 xyouts, last_year - 1.75, limit - 25, strmid(strtrim(string(slope_outreach), 1),0, 4)+'/year', alignment=0., orientation=0., charsize=charsize_text, color=0
-xyouts, last_year - 1.75, max(outreach_fit) + 25, 'Quadratic fit', alignment=0., orientation = 0., charsize=charsize_text, charthick=2, color=150
+xyouts, last_year - 1.75, max(quadratic_outreach_fit) + 10, 'Quadratic fit', alignment=0., orientation = 0., charsize=charsize_text, charthick=2, color=150
 xyouts, last_year - 1.75, outreach(last_year-first_year) - 40, 'Total, incl.', alignment=0., orientation=0., charsize=charsize_text, color=0
 xyouts, last_year - 1.75, outreach(last_year-first_year) - 50, 'interviews,', alignment=0., orientation=0., charsize=charsize_text, color=0
 xyouts, last_year - 1.75, outreach(last_year-first_year) - 60, 'other media', alignment=0., orientation=0., charsize=charsize_text, color=0
@@ -412,8 +413,20 @@ axis, xaxis=1, color=0, xstyle=1, xrange=[first_year-1,last_year+5], xtickformat
 axis, yaxis=0, color=0, ystyle=1, yrange=[0., limit], charsize=charsize
 axis, yaxis=1, color=0, ystyle=1, yrange=[0., limit], ytickformat='(A1)'
 
-; save a screen capture
+; save a screen capture of the plots
 screen_output=tvrd(true=1)
 write_jpeg, 'plot_reformat.jpg', screen_output, quality=100, true=1
+
+; add some whitespace to the terminal output, to clean up the output screencapture
+print, ''
+print, ''
+print, ''
+print, ''
+print, ''
+print, ''
+
+; save a screen capture of the terminal
+; Command found via a search using Google AI: "Provide the Linux command-line to use IDL in Fedora 42 to generate a screen capture of the input terminal, of just the window without borders or scrollbar on the right. Save that to JPEG file."
+spawn, 'gnome-screenshot -w -f tmp.jpg && magick tmp.jpg -alpha off -shave 26x26 -gravity north -chop 0x66 -gravity south -chop 0x46 -gravity east -chop 26x0 +repage terminal_capture.jpg && rm tmp.jpg'
 
 end
