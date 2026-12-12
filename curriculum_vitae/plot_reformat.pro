@@ -324,7 +324,7 @@ xyouts, pandemic+first_year + 1., limit - 5, 'COVID-19 Pandemic', alignment=1., 
 ;xyouts, complete+first_year + 1., limit - 5, 'Attained PRO', alignment=1., orientation=90., charsize=charsize_text, color=0
 ;xyouts, retirement+first_year + 1., limit - 5, 'Retirement', alignment=1., orientation=90., charsize=charsize_text, color=0
 xyouts, last_year - 1.75, limit - 15, 'Slope =', alignment=0., orientation=0., charsize=charsize_text, color=0
-xyouts, last_year - 1.75, limit - 25, strmid(strtrim(string(slope_publications), 1),0, 4)+'/year', alignment=0., orientation=0., charsize=charsize_text, color=0
+xyouts, last_year - 1.75, limit - 25, strmid(strtrim(string(roundn(slope_publications, 2)), 1),0, 4)+'/year', alignment=0., orientation=0., charsize=charsize_text, color=0
 xyouts, last_year - 1.75, max(quadratic_publications_fit) + 10, 'Quadratic fit', alignment=0., orientation = 0., charsize=charsize_text, charthick=2, color=150
 xyouts, last_year - 1.75, publications(last_year-first_year) - 30, 'Total, incl.', alignment=0., orientation=0., charsize=charsize_text, color=0
 xyouts, last_year - 1.75, publications(last_year-first_year) - 40, 'technical', alignment=0., orientation=0., charsize=charsize_text, color=0
@@ -401,7 +401,7 @@ xyouts, pandemic+first_year + 1., limit - 5, 'COVID-19 Pandemic', alignment=1., 
 ;xyouts, complete+first_year + 1., limit - 5, 'Attained PRO', alignment=1., orientation=90., charsize=charsize_text, color=0
 ;xyouts, retirement+first_year + 1., limit - 5, 'Retirement', alignment=1., orientation=90., charsize=charsize_text, color=0
 xyouts, last_year - 1.75, limit - 15, 'Slope =', alignment=0., orientation=0., charsize=charsize_text, color=0
-xyouts, last_year - 1.75, limit - 25, strmid(strtrim(string(slope_outreach), 1),0, 4)+'/year', alignment=0., orientation=0., charsize=charsize_text, color=0
+xyouts, last_year - 1.75, limit - 25, strmid(strtrim(string(roundn(slope_outreach, 2)), 1),0, 4)+'/year', alignment=0., orientation=0., charsize=charsize_text, color=0
 xyouts, last_year - 1.75, max(quadratic_outreach_fit) + 10, 'Quadratic fit', alignment=0., orientation = 0., charsize=charsize_text, charthick=2, color=150
 xyouts, last_year - 1.75, outreach(last_year-first_year) - 40, 'Total, incl.', alignment=0., orientation=0., charsize=charsize_text, color=0
 xyouts, last_year - 1.75, outreach(last_year-first_year) - 50, 'interviews,', alignment=0., orientation=0., charsize=charsize_text, color=0
