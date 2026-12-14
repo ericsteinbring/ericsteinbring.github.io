@@ -158,8 +158,7 @@ output_extension(4) = output_extension(3) + slope_output
 output_extension(5) = output_extension(4) + slope_output
 
 ; average output
-;print, 'Five-year average rates to the end of ', strtrim(string(floor(last_year-1)), 2)
-print, 'Five-year average rates at year-end of ', strtrim(string(floor(last_year)), 2)
+print, 'Long-term average rates at year-end of ', strtrim(string(floor(last_year)), 2)
 
 ; and average, based on a linear fit
 slope_refereed = linfit(year(baseline:*), refereed(baseline:*), yfit=refereed_fit)
@@ -263,7 +262,7 @@ output_career = output(years - 1) + slope_output*career
 ;print, 'Expected career output at retirement'
 ;print, floor(refereed_career), floor(conference_career), floor(publications_career), floor(service_career), floor(invited_career), floor(contributed_career), floor(outreach_career)
 ;print, 'Total output: ', strtrim(string(floor(output_career)), 2)
-print, 'Expected career output, assuming retirement at age ', strtrim(string(retiring), 2)
+print, 'Expected career output, assuming long-term rates and retirement at age ', strtrim(string(retiring), 2)
 print, floor(refereed_career), floor(conference_career), floor(publications_career), floor(service_career), floor(outreach_career), floor(output_career)
 
 ; plot publications
